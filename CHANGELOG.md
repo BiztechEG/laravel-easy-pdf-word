@@ -6,6 +6,14 @@ All notable changes to this package are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- Requires `biztecheg/easy-pdf-word` 1.6, which leaves out images with more than 25 million pixels before anything decodes them. A file of a few kilobytes can claim to be 20000 x 20000 pixels and take gigabytes of memory to decode, outside PHP's `memory_limit`, in PDF and Word files alike. HTML from `->richText()` keeps 100 images at most, and a large cell stamp is drawn at a lower resolution instead of on a huge canvas.
+
+### Added
+
+- `images.max_pixels` (`DOC_IMAGE_MAX_PIXELS`, default 25000000): the pixel limit above. `null` turns it off. Documented in "Images", "Configuration" and "Security".
+
 ## [1.8.0] - 2026-10-28
 
 ### Added
