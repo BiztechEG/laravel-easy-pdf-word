@@ -22,6 +22,7 @@ Images are the main way a document could reach outside itself, so they follow st
 - Image URLs are ignored unless you allow their hosts with `DOC_REMOTE_IMAGES`, so user data cannot make your server request internal addresses such as `http://169.254.169.254/`.
 - Allowed URLs are fetched by the package without following redirects, with a 10-second and 10 MB limit, and inlined, so no engine requests a URL itself. This is the case for every engine and for Word files.
 - SVG images that refer to files, URLs, scripts or entities are left out, whatever type a data URI or a server claims for them.
+- Images with more than 25 million pixels are left out before they are decoded, so a small file that claims huge dimensions cannot use gigabytes of memory. Change the limit with `DOC_IMAGE_MAX_PIXELS`.
 - An image that is left out by these rules is reported as a warning in the log, so a missing logo is easy to trace.
 
 ### HTML from an editor is cleaned {#rich-text}
@@ -33,7 +34,7 @@ Images are the main way a document could reach outside itself, so they follow st
 - `style` keeps colours, alignment, direction, bold, italic, underline, strike-through and table widths. Any declaration with `url(`, `expression(`, `var(`, `attr(`, a backslash or `!important` is dropped.
 - Links keep only `http`, `https` and `mailto`, checked after entities, spaces and control characters are removed, so `jav&#x09;ascript:` is caught.
 - Images must be data URIs or URLs from allowed hosts, and go through the [image checks](#images). Files on the server are refused, even in `images.paths`.
-- 256 KB, 20 levels of nesting and tables of 200 rows and 20 columns at most.
+- 256 KB, 20 levels of nesting, 100 images and tables of 200 rows and 20 columns at most.
 
 To clean HTML before you store it, call it yourself: `(new HtmlSanitizer)->sanitize($html)`.
 
@@ -83,6 +84,7 @@ The defaults keep everything above closed. These settings open part of it, so tu
 | Setting | Opens |
 | --- | --- |
 | `DOC_REMOTE_IMAGES=true` | Image URLs to any host, including internal addresses |
+| `DOC_IMAGE_MAX_PIXELS=null` | Images of any size, however much memory decoding them takes |
 | `images.paths` set to `null` | Local images from any folder the PHP user can read |
 | `DOC_CHROME_JAVASCRIPT=true` | Scripts in Chromium and Gotenberg pages |
 | `DOC_PREVIEW=true` | The preview page outside `local`, behind the `viewDocPreview` gate |

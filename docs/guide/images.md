@@ -125,6 +125,18 @@ Redirects and slow servers:
 - The download waits up to 10 seconds for an image, and takes 10 MB at most.
 - The package puts the downloaded image into the document as a data URI, so no engine loads the URL itself.
 
+## Very large images {#max-pixels}
+
+An image file says how many pixels it has, and decoding it takes about 4 bytes per pixel, whatever the file size. A BMP or PNG of a few kilobytes can say it is 20000 x 20000 pixels and take gigabytes to decode, outside PHP's `memory_limit`. So images with more than 25 million pixels (a 6000 x 4000 photo) are left out before anything decodes them, with a warning in the log. This applies to local files, data URIs and URLs alike.
+
+Change the limit in `.env`:
+
+```dotenv
+DOC_IMAGE_MAX_PIXELS=40000000
+```
+
+`DOC_IMAGE_MAX_PIXELS=null` turns it off. Use that only when images never come from users.
+
 ## SVG images {#svg}
 
 SVG logos and stamps work in PDFs from every engine, as files or data URIs, when the SVG is self-contained. An SVG that could point outside itself is left out, because the engine would load what it points to. The package refuses an SVG that contains:
