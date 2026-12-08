@@ -156,6 +156,22 @@ class SecurityTest extends TestCase
         $this->assertStringNotContainsString('evil.test', $html);
     }
 
+    public function test_images_with_more_pixels_than_the_config_allows_are_left_out(): void
+    {
+        $image = imagecreatetruecolor(100, 100);
+        ob_start();
+        imagepng($image);
+        $png = 'data:image/png;base64,'.base64_encode((string) ob_get_clean());
+
+        $this->assertStringContainsString('<img', Doc::make()->image($png)->toHtml());
+
+        $this->app['config']->set('easy-pdf-word.images.max_pixels', 5000);
+        $this->assertStringNotContainsString('<img', Doc::make()->image($png)->toHtml());
+
+        $this->app['config']->set('easy-pdf-word.images.max_pixels', null);
+        $this->assertStringContainsString('<img', Doc::make()->image($png)->toHtml());
+    }
+
     public function test_images_that_cannot_be_used_are_left_out_of_table_cells(): void
     {
         $html = Doc::make()->table([[['lines' => ['x', ['image' => '/etc/passwd.png']]], ['image' => 'https://evil.test/a.png']]])->toHtml();
