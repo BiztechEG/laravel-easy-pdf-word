@@ -24,6 +24,7 @@ php artisan vendor:publish --tag=easy-pdf-word-config
 | `DOC_CHROME_JAVASCRIPT` | `false` | تشغيل JavaScript في صفحات Chromium وGotenberg. |
 | `DOC_GOTENBERG_URL` | `http://localhost:3000` | عنوان خادم Gotenberg. |
 | `DOC_REMOTE_IMAGES` | `false` | روابط الصور: `false` يتجاهلها، و`true` يسمح بأي رابط، أو قائمة نطاقات تفصلها فواصل (`cdn.biztech.example,*.amazonaws.com`). |
+| `DOC_IMAGE_MAX_PIXELS` | `25000000` | تُترك الصور التي يزيد عدد نقاطها على هذا الحد. والقيمة `null` تلغي الحد. |
 | `DOC_WORD_FONT` | `Arial` | خط ملفات Word. |
 | `DOC_PREVIEW` | غير محدد | صفحة المعاينة: غير محدد أو `null` أو فارغ (`DOC_PREVIEW=`) يعني مفعلة في `local` فقط؛ و`true` أو `false` يفعّلها أو يعطّلها في كل مكان. |
 | `DOC_TEMP_DIR` | فارغ | مجلد للملفات المؤقتة بدل مجلد النظام؛ راجع [المجلد المؤقت](#temp-dir). |
@@ -174,6 +175,7 @@ DOC_WORD_FONT=Tahoma
         resource_path(),
     ],
     'remote' => env('DOC_REMOTE_IMAGES', false),
+    'max_pixels' => env('DOC_IMAGE_MAX_PIXELS', 25_000_000),
 ],
 ```
 
@@ -181,6 +183,7 @@ DOC_WORD_FONT=Tahoma
 | --- | --- | --- |
 | `images.paths` | `public` و`storage/app` و`resources` | المجلدات الوحيدة التي تُقرأ منها الصور المحلية. و`null` تسمح بأي مجلد. والمجلد `storage/app` يحوي أيضًا الملفات الخاصة المرفوعة: فإذا كانت مسارات الصور تأتي من المستخدمين، [فحدّد مجلدًا واحدًا](/ar/guide/images) بدلًا منه. |
 | `images.remote` | `false` | روابط الصور: `false` أو `true` أو النطاقات المسموح بها في مصفوفة (`['cdn.biztech.example', '*.amazonaws.com']`) أو نص تفصله فواصل. |
+| `images.max_pixels` | `25000000` | تُترك الصور التي يزيد عدد نقاطها (العرض × الارتفاع) على هذا الحد قبل فك ترميزها. والقيمة `null` تلغي الحد. انظر [الصور الضخمة جدًا](/ar/guide/images#max-pixels). |
 
 انظر [الصور](/ar/guide/images).
 

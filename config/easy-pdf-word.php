@@ -144,6 +144,11 @@ return [
     | allow: ['cdn.example.com', '*.amazonaws.com'], or in .env
     | DOC_REMOTE_IMAGES=cdn.example.com,*.amazonaws.com
     |
+    | "max_pixels" leaves out images with more pixels than this, before
+    | anything decodes them: a few kilobytes can say they are 20000 x 20000
+    | pixels and take gigabytes to decode. 25 million is a 6000 x 4000 photo.
+    | DOC_IMAGE_MAX_PIXELS=null turns the limit off.
+    |
     */
 
     'images' => [
@@ -153,6 +158,7 @@ return [
             resource_path(),
         ],
         'remote' => env('DOC_REMOTE_IMAGES', false),
+        'max_pixels' => env('DOC_IMAGE_MAX_PIXELS', 25_000_000),
     ],
 
     /*

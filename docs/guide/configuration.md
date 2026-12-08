@@ -24,6 +24,7 @@ The package merges its own file under yours one level deep: a whole section you 
 | `DOC_CHROME_JAVASCRIPT` | `false` | Run JavaScript in Chromium and Gotenberg pages. |
 | `DOC_GOTENBERG_URL` | `http://localhost:3000` | Address of the Gotenberg server. |
 | `DOC_REMOTE_IMAGES` | `false` | Image URLs: `false` ignores them, `true` allows any, or a comma-separated list of hosts (`cdn.biztech.example,*.amazonaws.com`). |
+| `DOC_IMAGE_MAX_PIXELS` | `25000000` | Images with more pixels than this are left out. `null` turns the limit off. |
 | `DOC_WORD_FONT` | `Arial` | The font of Word files. |
 | `DOC_PREVIEW` | not set | The preview page: not set, `null` or empty (`DOC_PREVIEW=`) means on in `local` only; `true` or `false` turns it on or off everywhere. |
 | `DOC_TEMP_DIR` | empty | A folder for temp files instead of the system's; see [Temp folder](#temp-dir). |
@@ -174,6 +175,7 @@ The bundled fonts are `cairo`, `tajawal` and `naskh`. See [Fonts](/guide/fonts).
         resource_path(),
     ],
     'remote' => env('DOC_REMOTE_IMAGES', false),
+    'max_pixels' => env('DOC_IMAGE_MAX_PIXELS', 25_000_000),
 ],
 ```
 
@@ -181,6 +183,7 @@ The bundled fonts are `cairo`, `tajawal` and `naskh`. See [Fonts](/guide/fonts).
 | --- | --- | --- |
 | `images.paths` | `public`, `storage/app` and `resources` | The only folders local images are read from. `null` allows any folder. `storage/app` also holds private uploads: when image paths come from users, [list one folder](/guide/images) instead. |
 | `images.remote` | `false` | Image URLs: `false`, `true`, or the hosts to allow as an array (`['cdn.biztech.example', '*.amazonaws.com']`) or a comma-separated string. |
+| `images.max_pixels` | `25000000` | Images with more pixels (width x height) than this are left out before they are decoded. `null` turns the limit off. See [Very large images](/guide/images#max-pixels). |
 
 See [Images](/guide/images).
 
