@@ -6,6 +6,8 @@ All notable changes to this package are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-08
+
 ### Security
 
 - Requires `biztecheg/easy-pdf-word` 1.6, which leaves out images with more than 25 million pixels before anything decodes them. A file of a few kilobytes can claim to be 20000 x 20000 pixels and take gigabytes of memory to decode, outside PHP's `memory_limit`, in PDF and Word files alike. HTML from `->richText()` keeps 100 images at most, and a large cell stamp is drawn at a lower resolution instead of on a huge canvas.
@@ -234,7 +236,8 @@ The first release.
 - Colour values, fonts and locales are checked before they reach HTML, CSS or file paths.
 - Chromium runs without JavaScript unless it is turned on in config.
 
-[Unreleased]: https://github.com/BiztechEG/laravel-easy-pdf-word/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/BiztechEG/laravel-easy-pdf-word/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/BiztechEG/laravel-easy-pdf-word/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/BiztechEG/laravel-easy-pdf-word/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/BiztechEG/laravel-easy-pdf-word/compare/1.6.0...v1.7.0
 [1.6.0]: https://github.com/BiztechEG/laravel-easy-pdf-word/compare/v1.5.0...1.6.0
